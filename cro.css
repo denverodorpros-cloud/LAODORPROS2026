@@ -1,0 +1,17 @@
+/* Conversion controls reuse the existing button, card and form design. */
+#estimate { scroll-margin-top: 130px; }
+.cro-mobile-actions { display: none; }
+@media (max-width: 900px) {
+  body[data-cro-bar] { padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+  .cro-mobile-actions {
+    position: fixed; inset: auto 0 0; z-index: 45; display: flex; gap: 10px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    background: #fff; border-top: 1px solid #CFE4F0;
+  }
+  .cro-mobile-actions .btn { flex: 1; min-width: 0; min-height: 48px; padding: 12px 8px; font-size: .78rem; text-align: center; }
+  .cro-mobile-actions[hidden] { display: none; }
+  body[data-cro-bar] .chat-button { bottom: calc(102px + env(safe-area-inset-bottom, 0px)); }
+  body[data-cro-bar] .chat-box { bottom: calc(166px + env(safe-area-inset-bottom, 0px)); max-height: calc(100dvh - 190px - env(safe-area-inset-bottom, 0px)); }
+  #estimate { scroll-margin-top: 100px; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }

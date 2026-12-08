@@ -129,6 +129,10 @@ async function submitLead({ form, source, chatHistory = [] }) {
   if (!response.ok) {
     throw new Error(result.error || "Could not send request.");
   }
+  // Observability only: never delay or change the existing successful submission flow.
+  if (result.ok === true && typeof window.dispatchEvent === 'function' && typeof CustomEvent === 'function') {
+    try { window.dispatchEvent(new CustomEvent('la:estimate-success', { detail: { id: result.id } })); } catch {}
+  }
   return result;
 }
 
@@ -275,7 +279,6 @@ const answers = [
   { keys: ["pet", "urine", "dog", "cat", "dander"], text: "Pet odor treatment targets urine, dander, and odors trapped in carpets, upholstery, baseboards, and air pathways. Heavy urine contamination may also need cleaning, sealing, or material replacement." },
   { keys: ["smoke", "cigarette", "tobacco", "cigar", "fire", "cooking smoke"], text: "Smoke odors can settle into walls, ceilings, vents, fabrics, cabinets, and flooring. Ozone treatment can help reduce smoke odor after source cleaning is complete." },
   { keys: ["marijuana", "cannabis", "weed"], text: "Cannabis odor often lingers in fabrics, vents, and porous surfaces. LA ODOR PROS treats homes, apartments, vehicles, rentals, and listings for marijuana odor." },
-  { keys: ["mold", "musty", "mildew", "damp"], text: "LA ODOR PROS does not currently provide mold or musty odor removal service. For active mold, water intrusion, or damp building issues, contact a qualified remediation professional first." },
   { keys: ["vehicle", "car", "truck", "auto", "rideshare", "fleet", "boat", "rv", "recreational vehicle"], text: "Vehicle odor treatment is available for sedans, SUVs, trucks, vans, boats, RVs, rideshare vehicles, and fleet units. We treat cars at the client's property for convenience, usually in the garage or driveway. We just need safe access to the vehicle and a power outlet for our extension cord." },
   { keys: ["real estate", "rental", "listing", "tenant", "landlord", "property manager", "open house"], text: "Odor removal is a good fit before listing photos, showings, tenant turnover, guest arrivals, and move-in dates. Priority scheduling may be available for time-sensitive properties." },
   { keys: ["how long", "duration", "take", "hours"], text: "Many ozone odor treatments take several hours, while larger or more severe odor problems can require longer treatment and ventilation time." },
@@ -350,7 +353,6 @@ function answerServiceQuestion(text) {
     { terms: ["pet", "dog", "cat", "urine"], service: "pet odor", detail: "Yes. LA ODOR PROS removes pet odor from homes, apartments, rentals, carpets, upholstery, and affected rooms." },
     { terms: ["smoke", "cigarette", "tobacco", "cigar"], service: "smoke odor", detail: "Yes. LA ODOR PROS removes smoke odor from homes, apartments, vehicles, rentals, and listings." },
     { terms: ["marijuana", "cannabis", "weed"], service: "marijuana odor", detail: "Yes. LA ODOR PROS removes marijuana and cannabis odor from homes, apartments, vehicles, rentals, and listings." },
-    { terms: ["mold", "musty", "mildew", "damp"], service: "mold and musty odor", detail: "LA ODOR PROS does not currently provide mold or musty odor removal service. For active mold, dampness, or water intrusion, contact a qualified remediation professional first." },
     { terms: ["car", "vehicle", "truck", "auto", "van", "boat", "rv", "recreational vehicle"], service: "vehicle odor", detail: "Yes. LA ODOR PROS removes odors from sedans, SUVs, trucks, vans, boats, RVs, and other vehicles, including smoke, pet, food, spill, stale, and resale odors. Cars can be treated at your property in a garage or driveway with access to a power outlet." },
     { terms: ["rental", "real estate", "listing", "tenant", "airbnb"], service: "rental and real estate odor", detail: "Yes. LA ODOR PROS handles rental, real estate, Airbnb, tenant turnover, and listing odor removal." }
   ];
@@ -360,7 +362,6 @@ function answerServiceQuestion(text) {
 
   const found = serviceQuestions.find((item) => item.terms.some((term) => includesTerm(lower, term)));
   if (!found) return null;
-  if (found.service === "mold and musty odor") return found.detail;
   if (found.service === "vehicle odor") return `${found.detail} Call ${PHONE} for vehicle scheduling and pricing. A travel fee may apply if the service location is more than 20 miles from Los Angeles.`;
   return `${found.detail} Use the Free Estimate form to request a quote or call ${PHONE}. A travel fee may apply if the service location is more than 20 miles from Los Angeles.`;
 }

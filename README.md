@@ -31,3 +31,11 @@ After email-provider acceptance, every estimate handler sends a normal-priority 
 Visitor alerts use only Vercel city, country-region, and country headers; missing or malformed components read Unavailable. This is approximate network location, which VPNs, proxies, and mobile networks may distort. No IP, coordinates, or query parameters are sent. Existing visitor delay, suppression, filtering, and throttle remain unchanged.
 
 All estimate forms offer optional City and ZIP/postal code. After email acceptance these explicitly entered values are included in estimate alerts, with length/character validation and Not provided fallbacks. They are never derived from street addresses or visitor geolocation. Full submitted details remain in business email. Push failures still preserve form success.
+
+## Local lead-generation improvements
+
+The existing homepage quote form is reused verbatim on all five service pages and the Services directory. Run `node tools/sync-service-estimates.cjs` after a deliberate homepage form update to synchronize these copies. Submission logic remains only in script.js. No fields or backend handlers were changed.
+
+Run `node --test tests/cro.cjs tests/redesign.cjs tests/chatbot.cjs tests/visitor.cjs tests/estimate-pushover.cjs`. cro.js provides safe mobile controls and three custom data-layer events: la_phone_click, la_estimate_cta_click, and la_estimate_success. The last event is emitted only for an accepted request with a provider ID, deduplicated within the browser session. These hooks do not themselves record Google Ads or GA4 conversions. Supply and verify actual destination configuration before enabling conversion tags. Do not map CTA clicks to form conversions or phone clicks to completed calls. No tracking IDs were invented.
+
+Mold content and chatbot references were removed at the owner’s request. Existing legacy redirects remain to preserve old inbound links.

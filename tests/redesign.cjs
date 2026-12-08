@@ -27,7 +27,7 @@ for (const p of pages) {
     assert(fs.existsSync(path.join(root, target)), p + ': missing linked asset/page ' + url);
   }
 }
-for (const p of ['script.js', 'api/estimate.js', 'api/estimate/index.js', 'vercel.json', 'index.js']) {
+for (const p of ['api/estimate.js', 'api/estimate/index.js', 'vercel.json', 'index.js']) {
   assert.equal(read(p).replace(/\r\n/g, '\n'), previous(p).replace(/\r\n/g, '\n'), p + ': integration or routing changed');
 }
 for (const p of ['index.html', 'odor-removal-los-angeles.html']) {
