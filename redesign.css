@@ -356,7 +356,7 @@ p: last-child{
   font-size: .89rem
 }
 .service-card a::after{
-  content: " ↗"
+  content: none
 }
 .service-card a:hover{
   text-decoration: underline
